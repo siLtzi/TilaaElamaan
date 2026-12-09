@@ -35,7 +35,10 @@ export function SiteMotion() {
       });
 
       // The logo curtain precedes the hero on each page load.
-      const curtain = root.classList.contains("intro");
+      const hasHomeHero = document.querySelector(".hero-grid") !== null;
+      const hasSubpageHero = document.querySelector(".subpage-hero") !== null;
+      const curtain = root.classList.contains("intro") && document.querySelector(".loader") !== null;
+      if (root.classList.contains("intro") && !curtain) root.classList.remove("intro");
       const intro = gsap.timeline({ defaults: { ease: EASE } });
       if (curtain) {
         lenis.stop();
@@ -57,20 +60,33 @@ export function SiteMotion() {
       }
 
       const heroAt = curtain ? 2.3 : 0.1;
-      intro
-        .fromTo(".hero-piece-arch .media",
-          { clipPath: "polygon(0% 100%, 100% 75%, 100% 100%, 0% 100%)" },
-          { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", duration: 1.8, ease: "power3.inOut" }, heroAt - 0.1)
-        .fromTo(".hero-piece-arch img", { scale: 1.16 }, { scale: 1, duration: 2.1, ease: "power3.out" }, heroAt)
-        .fromTo(".hero-piece-circle .media",
-          { clipPath: "circle(0% at 50% 50%)" },
-          { clipPath: "circle(72% at 50% 50%)", duration: 1.45, ease: "power3.inOut" }, heroAt + 0.45)
-        .fromTo(".hero-piece-circle img", { scale: 1.18 }, { scale: 1, duration: 1.8 }, heroAt + 0.45)
-        .fromTo(".hero-ring", { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 1.6 }, heroAt + 0.3)
-        .fromTo(".hero-title .line > span",
-          { y: 0, yPercent: 105, xPercent: (index: number) => index === 1 ? 5 : -5 },
-          { yPercent: 0, xPercent: 0, duration: 1.35, stagger: 0.14, ease: "power4.out" }, heroAt + 0.15)
-        .fromTo(".hero-foot > *", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12 }, heroAt + 0.7);
+      if (hasHomeHero) {
+        intro
+          .fromTo(".hero-piece-arch .media",
+            { clipPath: "polygon(0% 100%, 100% 75%, 100% 100%, 0% 100%)" },
+            { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", duration: 1.8, ease: "power3.inOut" }, heroAt - 0.1)
+          .fromTo(".hero-piece-arch img", { scale: 1.16 }, { scale: 1, duration: 2.1, ease: "power3.out" }, heroAt)
+          .fromTo(".hero-piece-circle .media",
+            { clipPath: "circle(0% at 50% 50%)" },
+            { clipPath: "circle(72% at 50% 50%)", duration: 1.45, ease: "power3.inOut" }, heroAt + 0.45)
+          .fromTo(".hero-piece-circle img", { scale: 1.18 }, { scale: 1, duration: 1.8 }, heroAt + 0.45)
+          .fromTo(".hero-ring", { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 1.6 }, heroAt + 0.3)
+          .fromTo(".hero-title .line > span",
+            { autoAlpha: 0, y: 20, xPercent: (index: number) => index === 1 ? 5 : -5 },
+            { autoAlpha: 1, y: 0, xPercent: 0, duration: 1.35, stagger: 0.14, ease: "power4.out" }, heroAt + 0.15)
+          .fromTo(".hero-foot > *", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12 }, heroAt + 0.7);
+      } else if (hasSubpageHero) {
+        intro
+          .fromTo(".subpage-hero-image",
+            { clipPath: "inset(100% 0% 0% 0%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "power3.inOut" }, 0.1)
+          .fromTo(".subpage-hero-image img", { scale: 1.15 }, { scale: 1, duration: 1.8, ease: "power3.out" }, 0.1)
+          .fromTo(".subpage-hero .subpage-title .line > span",
+            { autoAlpha: 0, y: 16 },
+            { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.12, ease: "power4.out" }, 0.25)
+          .fromTo(".subpage-hero-copy > .label, .subpage-lead, .subpage-hero-copy .button",
+            { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.12 }, 0.55);
+      }
 
       gsap.utils.toArray<HTMLElement>(".hero-piece").forEach((piece) => {
         gsap.to(piece, {
@@ -138,38 +154,44 @@ export function SiteMotion() {
             { scale: 1, duration: 1.9, ease: "power3.out" }, 0);
       });
 
-      gsap.timeline({
-        scrollTrigger: { trigger: ".moments-photo", start: "top 86%", toggleActions: "play none none none" },
-      })
-        .fromTo(".moments-photo",
-          { "--reveal-cover": 1 },
-          { "--reveal-cover": 0, duration: 1.65, ease: "power3.inOut" })
-        .fromTo(".moments-photo img",
-          { yPercent: 10, scale: 1.16 },
-          { yPercent: 0, scale: 1, duration: 1.9, ease: "power3.out" }, 0.1);
+      if (document.querySelector(".moments-photo")) {
+        gsap.timeline({
+          scrollTrigger: { trigger: ".moments-photo", start: "top 86%", toggleActions: "play none none none" },
+        })
+          .fromTo(".moments-photo",
+            { "--reveal-cover": 1 },
+            { "--reveal-cover": 0, duration: 1.65, ease: "power3.inOut" })
+          .fromTo(".moments-photo img",
+            { yPercent: 10, scale: 1.16 },
+            { yPercent: 0, scale: 1, duration: 1.9, ease: "power3.out" }, 0.1);
+      }
 
-      gsap.timeline({
-        scrollTrigger: { trigger: ".about-portrait", start: "top 85%", toggleActions: "play none none none" },
-      })
-        .fromTo(".about-portrait",
-          { autoAlpha: 0, y: 36, rotation: -4, scale: 0.98 },
-          { autoAlpha: 1, y: 0, rotation: -1.5, scale: 1, duration: 1.8, ease: "power3.out" })
-        .fromTo(".about-portrait img",
-          { xPercent: -6, scale: 1.16 },
-          { xPercent: 0, scale: 1, duration: 2.1, ease: "power3.out" }, 0);
+      if (document.querySelector(".about-portrait")) {
+        gsap.timeline({
+          scrollTrigger: { trigger: ".about-portrait", start: "top 85%", toggleActions: "play none none none" },
+        })
+          .fromTo(".about-portrait",
+            { autoAlpha: 0, y: 36, rotation: -4, scale: 0.98 },
+            { autoAlpha: 1, y: 0, rotation: -1.5, scale: 1, duration: 1.8, ease: "power3.out" })
+          .fromTo(".about-portrait img",
+            { xPercent: -6, scale: 1.16 },
+            { xPercent: 0, scale: 1, duration: 2.1, ease: "power3.out" }, 0);
+      }
 
-      gsap.timeline({
-        scrollTrigger: { trigger: ".story-art", start: "top 84%", toggleActions: "play none none none" },
-      })
-        .fromTo(".story-main",
-          { "--reveal-shutters": 0 },
-          { "--reveal-shutters": 101, duration: 1.6, ease: "power3.inOut" })
-        .fromTo(".story-main img",
-          { scale: 1.18 },
-          { scale: 1, duration: 2, ease: "power3.out" }, 0)
-        .fromTo(".story-side",
-          { autoAlpha: 0, x: -24, y: 48, rotation: -14, scale: 0.82, transformOrigin: "50% 100%" },
-          { autoAlpha: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: 1.4, ease: "power3.out" }, 0.6);
+      if (document.querySelector(".story-art")) {
+        gsap.timeline({
+          scrollTrigger: { trigger: ".story-art", start: "top 84%", toggleActions: "play none none none" },
+        })
+          .fromTo(".story-main",
+            { "--reveal-shutters": 0 },
+            { "--reveal-shutters": 101, duration: 1.6, ease: "power3.inOut" })
+          .fromTo(".story-main img",
+            { scale: 1.18 },
+            { scale: 1, duration: 2, ease: "power3.out" }, 0)
+          .fromTo(".story-side",
+            { autoAlpha: 0, x: -24, y: 48, rotation: -14, scale: 0.82, transformOrigin: "50% 100%" },
+            { autoAlpha: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: 1.4, ease: "power3.out" }, 0.6);
+      }
 
       gsap.utils.toArray<HTMLElement>("[data-parallax]")
         .filter((element) => !element.closest(".hero"))
@@ -188,21 +210,23 @@ export function SiteMotion() {
         });
       });
 
-      const instagram = gsap.timeline({
-        scrollTrigger: { trigger: ".instagram-grid", start: "top 88%", toggleActions: "play none none none" },
-      });
-      const instagramImages = gsap.utils.toArray<HTMLElement>(".instagram-image");
-      const instagramCenter = (instagramImages.filter((image) => getComputedStyle(image).display !== "none").length - 1) / 2;
-      instagramImages.forEach((image, index) => {
-        const delay = Math.abs(index - instagramCenter) * 0.14;
-        instagram
-          .fromTo(image,
-            { clipPath: "inset(49% 0% 49% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "power3.inOut" }, delay)
-          .fromTo(image.querySelector("img"),
-            { scale: 1.16, yPercent: index % 2 ? -8 : 8 },
-            { scale: 1, yPercent: 0, duration: 1.65, ease: "power3.out" }, delay);
-      });
+      if (document.querySelector(".instagram-grid")) {
+        const instagram = gsap.timeline({
+          scrollTrigger: { trigger: ".instagram-grid", start: "top 88%", toggleActions: "play none none none" },
+        });
+        const instagramImages = gsap.utils.toArray<HTMLElement>(".instagram-image");
+        const instagramCenter = (instagramImages.filter((image) => getComputedStyle(image).display !== "none").length - 1) / 2;
+        instagramImages.forEach((image, index) => {
+          const delay = Math.abs(index - instagramCenter) * 0.14;
+          instagram
+            .fromTo(image,
+              { clipPath: "inset(49% 0% 49% 0%)" },
+              { clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "power3.inOut" }, delay)
+            .fromTo(image.querySelector("img"),
+              { scale: 1.16, yPercent: index % 2 ? -8 : 8 },
+              { scale: 1, yPercent: 0, duration: 1.65, ease: "power3.out" }, delay);
+        });
+      }
 
       const faq = document.querySelector(".faq-list");
       const refresh = () => ScrollTrigger.refresh();

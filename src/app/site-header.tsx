@@ -1,20 +1,26 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { stegaClean } from "@sanity/client/stega";
+import { usePathname } from "next/navigation";
+import type { HomePageContent } from "@/sanity/types";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
-const links = [
-  { href: "#ajatus", label: "Ajatus" },
-  { href: "#minusta", label: "Minusta" },
-  { href: "#usein-kysyttya", label: "Kysyttyä" },
-];
+type NavigationContent = HomePageContent["navigation"];
 
-export function SiteHeader() {
+export function SiteHeader({ content, tagline }: { content: NavigationContent; tagline: string }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const links = [
+    { href: "/palvelut", label: content.servicesLink, className: "nav-prices" },
+    { href: "/minusta", label: content.aboutLink },
+    { href: "/asiakaspalautteet", label: content.storiesLink },
+  ];
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -44,7 +50,7 @@ export function SiteHeader() {
       setOpen(false);
       toggleRef.current?.focus();
     };
-    const desktop = window.matchMedia("(min-width: 761px)");
+    const desktop = window.matchMedia("(min-width: 901px)");
     const onDesktop = () => desktop.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     desktop.addEventListener("change", onDesktop);
@@ -65,23 +71,20 @@ export function SiteHeader() {
       data-open={open || undefined}
     >
       <div className="wrap header-inner">
-        <a className="brand" href="#alku" aria-label="Tilaa elämään – alkuun" onClick={() => setOpen(false)}>
-          <Image className="brand-logo" src="/images/TElogo2.svg" alt="Tilaa elämään" width={1217} height={269} preload />
-        </a>
+        <Link className="brand" href="/#alku" aria-label={`${content.brandName} – etusivu`} onClick={() => setOpen(false)}>
+          <Image className="brand-logo" src={stegaClean(content.headerLogoUrl)} alt={content.brandName} width={1217} height={269} preload unoptimized />
+        </Link>
 
-        <nav className="desktop-nav" aria-label="Päävalikko">
-          {links.map(({ href, label }) => (
-            <a href={href} key={href}>
+        <nav className="desktop-nav" aria-label={content.headerLabel}>
+          {links.map(({ href, label, className }) => (
+            <Link className={className} href={href} key={href} aria-current={pathname === href ? "page" : undefined}>
               {label}
-            </a>
+            </Link>
           ))}
-          <a className="nav-prices" href="#hinnasto">
-            Palvelut &amp; hinnasto
-          </a>
-          <a className="nav-contact" href="#yhteys">
-            <span>Ota yhteyttä</span>
+          <Link className="nav-contact" href="/yhteydenotto" aria-current={pathname === "/yhteydenotto" ? "page" : undefined}>
+            <span>{content.contactLink}</span>
             <span className="nav-contact-arrow" aria-hidden="true">→</span>
-          </a>
+          </Link>
         </nav>
 
         <button
@@ -90,7 +93,7 @@ export function SiteHeader() {
           type="button"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? "Sulje valikko" : "Avaa valikko"}
+          aria-label={open ? content.menuCloseLabel : content.menuOpenLabel}
           onClick={() => setOpen((value) => !value)}
         >
           <span aria-hidden="true" />
@@ -99,17 +102,17 @@ export function SiteHeader() {
       </div>
 
       <div className="mobile-menu" id="mobile-menu" ref={menuRef} data-lenis-prevent inert={!open}>
-        <nav className="wrap mobile-menu-inner" aria-label="Mobiilivalikko">
+        <nav className="wrap mobile-menu-inner" aria-label={content.mobileMenuLabel}>
           <ul>
-            {[{ href: "#hinnasto", label: "Hinnasto" }, ...links, { href: "#yhteys", label: "Ota yhteyttä" }].map(({ href, label }, index) => (
+            {[...links, { href: "/yhteydenotto", label: content.contactLink }].map(({ href, label }, index) => (
               <li key={href} style={{ "--i": index } as CSSProperties}>
-                <a href={href} onClick={() => setOpen(false)}>
+                <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>
                   <span>{label}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
-          <p className="mobile-menu-tagline">Tilaa sinne,<br />missä elämä tapahtuu.</p>
+          <p className="mobile-menu-tagline">{tagline}</p>
         </nav>
       </div>
     </header>

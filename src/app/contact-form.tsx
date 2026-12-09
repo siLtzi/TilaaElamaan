@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import type { HomePageContent } from "@/sanity/types";
 
-const challenges = ["Tavaraa kertyy liikaa", "Tavaroille on vaikea löytää paikkoja", "En saa aloitettua järjestämistä", "Muu asia"];
-
-export function ContactForm({ email }: { email?: string }) {
+export function ContactForm({ email, content }: { email?: string; content: HomePageContent["contact"] }) {
   const [status, setStatus] = useState("");
   const [draft, setDraft] = useState("");
 
@@ -20,42 +19,42 @@ export function ContactForm({ email }: { email?: string }) {
     ].join("\n");
 
     if (email) {
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent("Yhteydenotto – Tilaa elämään")}&body=${encodeURIComponent(message)}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(content.emailSubject)}&body=${encodeURIComponent(message)}`;
       return;
     }
 
     try {
       await navigator.clipboard.writeText(message);
       setDraft("");
-      setStatus("Viesti kopioitu. Voit liittää sen sähköpostiin.");
+      setStatus(content.copiedMessage);
     } catch {
       setDraft(message);
-      setStatus("Kopioi viesti alla olevasta kentästä.");
+      setStatus(content.copyFallbackMessage);
     }
   }
 
   return (
     <form className="contact-form" method="post" onSubmit={submit}>
       <div className="form-row">
-        <label>Nimi<input name="name" autoComplete="name" maxLength={100} required /></label>
-        <label>Sähköposti<input type="email" name="email" autoComplete="email" maxLength={254} required /></label>
+        <label>{content.nameLabel}<input name="name" autoComplete="name" maxLength={100} required /></label>
+        <label>{content.emailLabel}<input type="email" name="email" autoComplete="email" maxLength={254} required /></label>
       </div>
-      <label>Missä kaipaisit eniten apua?
+      <label>{content.challengeLabel}
         <select name="challenge" defaultValue="">
-          <option value="">Valitse, jos haluat</option>
-          {challenges.map((challenge) => <option key={challenge}>{challenge}</option>)}
+          <option value="">{content.challengePlaceholder}</option>
+          {content.challenges.map((challenge) => <option key={challenge}>{challenge}</option>)}
         </select>
       </label>
-      <label>Kerro vähän tilanteestasi
+      <label>{content.messageLabel}
         <textarea name="message" rows={4} maxLength={2000} required />
       </label>
       <button className="button" type="submit">
-        <span>{email ? "Jatka sähköpostiin" : "Kopioi viesti"}</span>
+        <span>{email ? content.emailButton : content.copyButton}</span>
         <span className="button-icon" aria-hidden="true">→</span>
       </button>
-      {!email && <p className="form-note">Viesti ei lähde automaattisesti. Voit kopioida tekstin ja lähettää sen itse.</p>}
+      {!email && <p className="form-note">{content.noEmailNote}</p>}
       {status && <p className="form-note" role="status">{status}</p>}
-      {draft && <textarea aria-label="Kopioitava viesti" readOnly value={draft} rows={5} />}
+      {draft && <textarea aria-label={content.draftFieldLabel} readOnly value={draft} rows={5} />}
     </form>
   );
 }

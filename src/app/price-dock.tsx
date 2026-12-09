@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 // Keeps the price list one tap away: visible once the hero is passed, tucked away while the price list itself is on screen.
-export function PriceDock() {
+export function PriceDock({ label }: { label: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export function PriceDock() {
 
   return (
     <a className="price-dock" href="#hinnasto" data-visible={visible || undefined} tabIndex={visible ? undefined : -1} aria-hidden={!visible}>
-      Hinnasto
+      {label}
       <span aria-hidden="true">→</span>
     </a>
   );

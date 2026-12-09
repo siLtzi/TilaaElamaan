@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { Italiana, Jost } from "next/font/google";
+import { DM_Sans, Jost } from "next/font/google";
 import Script from "next/script";
+import { HOME_PAGE_QUERY } from "@/sanity/queries";
+import { cachedSanity } from "@/sanity/live";
+import type { HomePageContent } from "@/sanity/types";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -14,17 +17,31 @@ const display = Jost({
   display: "swap",
 });
 
-const sans = Italiana({
-  weight: "400",
+const sans = DM_Sans({
+  weight: ["300", "400", "500"],
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Tilaa elämään | Ammattijärjestäjä kotiin",
-  description: "Koulutettu ammattijärjestäjä auttaa, kun tavarat eivät löydä paikkaansa tai järjestäminen tuntuu vaikealta. Aloitetaan vaikka yhdestä kaapista.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { data } = await cachedSanity({
+    query: HOME_PAGE_QUERY,
+    perspective: "published",
+    stega: false,
+  });
+
+  if (!data) {
+    throw new Error("Sanity document 'siteContent' is missing. Run the initial content import.");
+  }
+
+  const content = data as HomePageContent;
+
+  return {
+    title: content.settings.seoTitle,
+    description: content.settings.seoDescription,
+  };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
