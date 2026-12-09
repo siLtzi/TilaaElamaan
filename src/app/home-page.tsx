@@ -37,13 +37,18 @@ export function HomePage({ content, email, isDraft }: {
   isDraft: boolean;
 }) {
   return (
-    <>
-      <div className="loader" aria-hidden="true">
-        <div className="loader-logo">
-          <LogoMark id="loader-logo" src={content.navigation.loaderLogoUrl} alt={content.navigation.brandName} />
+    <PageFrame
+      content={content}
+      tagline={content.hero.title}
+      isDraft={isDraft}
+      intro={(
+        <div className="loader" aria-hidden="true">
+          <div className="loader-logo">
+            <LogoMark id="loader-logo" src={content.navigation.loaderLogoUrl} alt={content.navigation.brandName} />
+          </div>
         </div>
-      </div>
-      <PageFrame content={content} tagline={content.hero.title} isDraft={isDraft}>
+      )}
+    >
         <PriceDock label={content.navigation.priceDockLabel} />
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap hero-grid">
@@ -239,7 +244,6 @@ export function HomePage({ content, email, isDraft }: {
             </div>
           </div>
         </section>
-      </PageFrame>
-    </>
+    </PageFrame>
   );
 }

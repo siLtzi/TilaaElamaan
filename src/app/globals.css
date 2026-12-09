@@ -154,6 +154,13 @@ html.menu-open .price-dock { opacity: 0; pointer-events: none; }
 .motion :is(.hero-foot > *, .hero-ring) { opacity: 0; }
 .motion .hero-piece-arch .media { clip-path: polygon(0% 100%, 100% 75%, 100% 100%, 0% 100%); }
 .motion .hero-piece-circle .media { clip-path: circle(0% at 50% 50%); }
+/* Start every scripted reveal hidden so content never flashes in, disappears and animates back. */
+.motion :is(.hero-title .line > span, .subpage-title .line > span, .subpage-hero-copy > .label, .subpage-lead, .subpage-hero-copy .button, [data-reveal], [data-card], .pillar > *, .about-portrait, .story-side, #sisalto h2) { visibility: hidden; }
+.motion .subpage-hero-image { clip-path: inset(100% 0% 0% 0%); }
+.motion .instagram-image { clip-path: inset(49% 0% 49% 0%); }
+.motion .moments-photo { --reveal-cover: 1; }
+.motion .story-main { --reveal-shutters: 0; }
+.motion [data-line] { transform: scaleX(0); }
 
 /* Manifesto */
 .manifesto { padding: clamp(110px, 14vw, 220px) 0; background: var(--paper); }

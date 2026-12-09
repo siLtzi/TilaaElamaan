@@ -24,7 +24,9 @@ export function SiteHeader({ content, tagline }: { content: NavigationContent; t
 
   useEffect(() => {
     let lastY = window.scrollY;
-    const onScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       const y = window.scrollY;
       setScrolled(y > 8);
       // Hide while reading downwards, reveal as soon as the visitor scrolls back up.
@@ -33,13 +35,20 @@ export function SiteHeader({ content, tagline }: { content: NavigationContent; t
         lastY = y;
       }
     };
-    onScroll();
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
-    const page = [document.querySelector("main"), document.querySelector(".site-footer")];
+    const shell = menuRef.current?.closest("[data-page-shell]");
+    const page = [shell?.querySelector("main"), shell?.querySelector(".site-footer")];
     document.documentElement.classList.toggle("menu-open", open);
     page.forEach((element) => element?.toggleAttribute("inert", open));
     if (!open) return;
