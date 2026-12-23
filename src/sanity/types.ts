@@ -60,6 +60,10 @@ export type HomePageContent = {
     contactLink: string;
   };
   hero: {
+    announcement?: {
+      enabled?: boolean;
+      message?: string;
+    };
     title: string;
     intro: string;
     primaryButton: string;
@@ -124,9 +128,13 @@ export type HomePageContent = {
     noEmailNote: string;
   };
   instagram: {
+    enabled?: boolean;
+    source?: "automatic" | "manual";
+    profileUrl?: string;
+    linkText?: string;
     title: string;
     note: string;
-    images: { image: SanityImage }[];
+    images?: { _key?: string; image?: SanityImage }[];
   };
   footer: {
     statement: string;

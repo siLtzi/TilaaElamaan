@@ -219,22 +219,36 @@ export function SiteMotion() {
       });
 
       const instagramGrid = one(".instagram-grid");
+      const instagramAnimations: gsap.core.Timeline[] = [];
+      let instagramObserver: MutationObserver | undefined;
       if (instagramGrid) {
-        const instagram = gsap.timeline({
-          scrollTrigger: { trigger: instagramGrid, start: "top 88%", toggleActions: "play none none none" },
-        });
-        const instagramImages = gsap.utils.toArray<HTMLElement>(".instagram-image", instagramGrid);
-        const instagramCenter = (instagramImages.filter((image) => getComputedStyle(image).display !== "none").length - 1) / 2;
-        instagramImages.forEach((image, index) => {
-          const delay = Math.abs(index - instagramCenter) * 0.14;
-          instagram
-            .fromTo(image,
-              { clipPath: "inset(49% 0% 49% 0%)" },
-              { clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "power3.inOut" }, delay)
-            .fromTo(image.querySelectorAll("img"),
-              { scale: 1.16, yPercent: index % 2 ? -8 : 8 },
-              { scale: 1, yPercent: 0, duration: 1.65, ease: "power3.out" }, delay);
-        });
+        const initialized = new WeakSet<HTMLElement>();
+        const animateInstagram = () => {
+          const images = gsap.utils.toArray<HTMLElement>(".instagram-image", instagramGrid).filter((image) =>
+            !initialized.has(image) && image.querySelector("[data-instagram-ready]"),
+          );
+          if (!images.length) return;
+          const instagram = gsap.timeline({
+            scrollTrigger: { trigger: instagramGrid, start: "top 88%", toggleActions: "play none none none" },
+          });
+          instagramAnimations.push(instagram);
+          const center = (images.length - 1) / 2;
+          images.forEach((image, index) => {
+            initialized.add(image);
+            const delay = Math.abs(index - center) * 0.14;
+            instagram
+              .fromTo(image,
+                { clipPath: "inset(49% 0% 49% 0%)" },
+                { clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "power3.inOut" }, delay)
+              .fromTo(image.querySelectorAll("img"),
+                { scale: 1.16, yPercent: index % 2 ? -8 : 8 },
+                { scale: 1, yPercent: 0, duration: 1.65, ease: "power3.out" }, delay);
+          });
+          ScrollTrigger.refresh();
+        };
+        animateInstagram();
+        instagramObserver = new MutationObserver(animateInstagram);
+        instagramObserver.observe(instagramGrid, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-instagram-ready"] });
       }
 
       const faq = one(".faq-list");
@@ -248,6 +262,11 @@ export function SiteMotion() {
 
       return () => {
         active = false;
+        instagramObserver?.disconnect();
+        instagramAnimations.forEach((animation) => {
+          animation.scrollTrigger?.kill();
+          animation.revert();
+        });
         faq?.removeEventListener("toggle", refresh, true);
         splits.forEach((split) => split.revert());
         words?.revert();

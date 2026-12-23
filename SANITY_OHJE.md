@@ -20,6 +20,13 @@
 - Sivun sisältöön kuuluvat otsikot, tekstit, kuvat, palvelupaketit tai asiakaspalautteet. Avaa **Hakukonenäkyvyys**-välilehti, jos haluat muuttaa selaimen otsikkoa tai hakukonekuvausta.
 - **Portfolio** on valikossa tulevaa sisältöä varten.
 
+### Etusivun ilmoituspalkki
+
+- Valitse **Etusivu → Aloitus** ja etsi **Ilmoituspalkki**.
+- Kirjoita **Ilmoituksen teksti** ja ota **Näytä ilmoitus** käyttöön. Ilmoitus näkyy etusivun alussa, kun teksti ei ole tyhjä.
+- Voit muokata tekstiä tai piilottaa ilmoituksen poistamalla valinnan. Julkaise muutokset **Publish / Julkaise** -painikkeella.
+- Ilmoitus on erillinen etusivun pääotsikosta ja esittelytekstistä eikä näy muilla sivuilla.
+
 ### Palvelupaketit ja yrityspalvelut
 
 - Valitse **Palvelut → Palvelupaketit ja aiheet**. Palvelupakettien otsikko ja yhteinen kuvaus näkyvät pakettien yläpuolella; sivun aloituksen johdanto on erillinen.
@@ -32,6 +39,12 @@
 - Kirjoita molemmille kuville oma kuvaus ja säädä tarvittaessa rajausta. Sivusto näyttää koko valitun rajauksen. Kuvapareja voi lisätä useita ja järjestää vetämällä.
 - Saman näkymän **Pääkuva** ja **Pienempi kuva** ovat erillisiä koristekuvia. Etusivun asiakaskokemusten kuvat ovat toisessa muokkausnäkymässä eivätkä päivity automaattisesti asiakaspalautesivulle.
 - Julkaise muutokset vasta, kun ne ovat valmiit. Luonnoksia voi tarkastella Presentation-esikatselussa.
+
+### Instagram-kuvat
+
+- Valitse **Etusivu → Instagram-kuvat**. Voit piilottaa osion sekä muokata otsikkoa, tekstiä, Instagram-profiilin osoitetta ja profiililinkin tekstiä.
+- Valitse **Automaattinen Behold-syöte**, kun sivuston ylläpitäjä on yhdistänyt Instagram-tilin Beholdiin ja asettanut syötteen osoitteen palvelimelle. Muussa tapauksessa käytetään käsin valittuja kuvia.
+- Säilytä tai lisää käsin valittuja kuvia varalle: ne näkyvät, jos automaattista syötettä ei saada käyttöön. Kuvat voi järjestää vetämällä. Muista julkaista muutokset.
 
 ## Esikatsele ennen julkaisua
 

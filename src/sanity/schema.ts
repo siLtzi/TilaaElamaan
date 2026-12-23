@@ -205,6 +205,28 @@ export const siteContentSchema = defineType({
       group: "hero",
       description: "Sivun ensimmäinen näkymä ja sen kaksi kuvaa.",
       fields: [
+        defineField({
+          name: "announcement",
+          title: "Ilmoituspalkki",
+          type: "object",
+          description: "Etusivun yläreunassa näkyvä ilmoitus esimerkiksi lomasta tai poikkeavista aukioloajoista.",
+          fields: [
+            defineField({
+              name: "enabled",
+              title: "Näytä ilmoitus",
+              type: "boolean",
+              initialValue: false,
+              description: "Ota ilmoitus näkyviin tai piilota se. Julkaise muutos, jotta se näkyy sivustolla.",
+            }),
+            defineField({
+              name: "message",
+              title: "Ilmoituksen teksti",
+              type: "text",
+              rows: 3,
+              description: "Kirjoita asiakkaille näytettävä ilmoitus. Tyhjää ilmoitusta ei näytetä.",
+            }),
+          ],
+        }),
         textField("title", "Pääotsikko", "Kirjoita haluamasi rivit erikseen."),
         textField("intro", "Lyhyt esittelyteksti", "Näkyy pääotsikon alla."),
         defineField({
@@ -465,14 +487,23 @@ export const siteContentSchema = defineType({
       type: "object",
       group: "instagram",
       fields: [
+        defineField({ name: "enabled", title: "Näytä Instagram-osio", type: "boolean", description: "Piilota tai näytä Instagram-osio. Jos valintaa ei ole asetettu, osio näkyy." }),
+        defineField({
+          name: "source",
+          title: "Kuvien lähde",
+          type: "string",
+          description: "Automaattinen syöte tarvitsee palvelimen Behold-asetuksen. Jos syöte ei ole saatavilla, käytetään käsin valittuja kuvia.",
+          options: { list: [{ title: "Automaattinen Behold-syöte", value: "automatic" }, { title: "Käsin valitut kuvat", value: "manual" }], layout: "radio" },
+        }),
+        defineField({ name: "profileUrl", title: "Instagram-profiilin osoite", type: "url", description: "Lisää yrityksen Instagram-profiilin https-osoite.", validation: (Rule) => Rule.uri({ scheme: ["https"] }) }),
+        defineField({ name: "linkText", title: "Profiililinkin teksti", type: "string", description: "Esimerkiksi Seuraa Instagramissa." }),
         defineField({ name: "title", title: "Osion otsikko", type: "string", validation: (Rule) => Rule.required() }),
         textField("note", "Kuvien yhteydessä näkyvä teksti", "Esimerkiksi huomautus, jos Instagram-julkaisuja ei vielä näytetä."),
         defineField({
           name: "images",
           title: "Näytettävät kuvat",
           type: "array",
-          description: "Vaihda kuvat tai järjestä ne uudelleen vetämällä.",
-          validation: (Rule) => Rule.required().min(1),
+          description: "Käsin valitut kuvat toimivat myös automaattisen syötteen varasisältönä. Järjestä kuvat vetämällä.",
           of: [{
             type: "object",
             name: "instagramImage",

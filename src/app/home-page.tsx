@@ -1,12 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { stegaClean } from "@sanity/client/stega";
 import type { CSSProperties } from "react";
+import { AnnouncementBar } from "./announcement-bar";
 import { ContactForm } from "./contact-form";
 import { HeadingLines, Media } from "./media";
+import { InstagramFeed } from "./instagram-feed";
 import { PageFrame } from "./page-frame";
 import { PriceDock } from "./price-dock";
-import { imageUrl } from "@/sanity/image-url";
 import type { HomePageContent } from "@/sanity/types";
 
 function LogoMark({ id, src, alt }: { id: string; src: string; alt: string }) {
@@ -50,6 +50,7 @@ export function HomePage({ content, email, isDraft }: {
       )}
     >
         <PriceDock label={content.navigation.priceDockLabel} />
+        <AnnouncementBar announcement={content.hero.announcement} />
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap hero-grid">
             <div className="hero-copy">
@@ -229,21 +230,7 @@ export function HomePage({ content, email, isDraft }: {
           </div>
         </section>
 
-        <section className="instagram" aria-labelledby="instagram-title">
-          <div className="wrap">
-            <div className="instagram-head">
-              <h2 id="instagram-title">{content.instagram.title}</h2>
-              <p>{content.instagram.note}</p>
-            </div>
-            <div className="instagram-grid">
-              {content.instagram.images.map(({ image }, index) => (
-                <div className="instagram-image" key={index}>
-                  <Image src={imageUrl(image, 640, 640)} alt={image.alt} fill sizes="(max-width: 760px) 30vw, 19vw" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <InstagramFeed content={content.instagram} />
     </PageFrame>
   );
 }
