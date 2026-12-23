@@ -17,6 +17,6 @@ export const client = createClient({
   apiVersion: "2026-12-09",
   useCdn: true,
   stega: {
-    studioUrl: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "http://localhost:3000/studio",
+    studioUrl: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "/studio",
   },
 });

@@ -98,7 +98,7 @@ export function SiteMotion() {
           .fromTo(all(".subpage-hero-image"),
             { clipPath: "inset(100% 0% 0% 0%)" },
             { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "power3.inOut" }, 0.1)
-          .fromTo(all(".subpage-hero-image img"), { scale: 1.15 }, { scale: 1, duration: 1.8, ease: "power3.out" }, 0.1)
+          .fromTo(all(".subpage-hero-image:not(.media-contain) img"), { scale: 1.15 }, { scale: 1, duration: 1.8, ease: "power3.out" }, 0.1)
           .fromTo(all(".subpage-title .line > span"),
             { autoAlpha: 0, y: 16 },
             { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.12, ease: "power4.out" }, 0.25)

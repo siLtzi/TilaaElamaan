@@ -141,6 +141,15 @@ type PageMetadata = {
 
 export type ServicesPageContent = HomePageContent["services"] & PageMetadata & {
   heroImage: SanityImage;
+  packagesTitle?: string;
+  packagesIntro?: string;
+  businessServices?: {
+    enabled?: boolean;
+    title?: string;
+    description?: string;
+    linkText?: string;
+    price?: string;
+  };
 };
 
 export type AboutPageContent = HomePageContent["about"] & PageMetadata & {
@@ -154,4 +163,14 @@ export type ContactPageContent = HomePageContent["contact"] & PageMetadata & {
 export type TestimonialsPageContent = HomePageContent["stories"] & PageMetadata & {
   title: string;
   intro: string;
+  comparisonsTitle?: string;
+  comparisons?: BeforeAfterItem[];
+};
+
+export type BeforeAfterItem = {
+  _key: string;
+  title?: string;
+  description?: string;
+  beforeImage?: SanityImage;
+  afterImage?: SanityImage;
 };

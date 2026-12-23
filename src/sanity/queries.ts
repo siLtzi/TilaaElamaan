@@ -135,6 +135,7 @@ export const TESTIMONIALS_PAGE_QUERY = defineQuery(`
   *[_id == "testimonialsPage"][0]{
     ...,
     mainImage { ..., asset },
-    smallImage { ..., asset }
+    smallImage { ..., asset },
+    comparisons[] { ..., beforeImage { ..., asset }, afterImage { ..., asset } }
   }
 `);

@@ -8,7 +8,9 @@ import { homepageSectionNavigation, pageSingletonNavigation, schemaTypes } from 
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
-const previewUrl = process.env.NEXT_PUBLIC_SANITY_PREVIEW_URL || "http://localhost:3000";
+// The Studio is embedded in the site, so by default the preview is the site the Studio is opened from.
+const previewUrl = process.env.NEXT_PUBLIC_SANITY_PREVIEW_URL
+  || (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
 
 if (!projectId || !dataset) {
   throw new Error("Add the Sanity project ID and dataset to your environment variables.");

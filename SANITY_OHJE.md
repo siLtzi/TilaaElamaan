@@ -20,6 +20,19 @@
 - Sivun sisältöön kuuluvat otsikot, tekstit, kuvat, palvelupaketit tai asiakaspalautteet. Avaa **Hakukonenäkyvyys**-välilehti, jos haluat muuttaa selaimen otsikkoa tai hakukonekuvausta.
 - **Portfolio** on valikossa tulevaa sisältöä varten.
 
+### Palvelupaketit ja yrityspalvelut
+
+- Valitse **Palvelut → Palvelupaketit ja aiheet**. Palvelupakettien otsikko ja yhteinen kuvaus näkyvät pakettien yläpuolella; sivun aloituksen johdanto on erillinen.
+- Lisää, muokkaa ja järjestä palvelupaketit samassa näkymässä. Etusivun palvelupaketit muokataan erikseen kohdassa **Etusivu → Palvelut ja hinnasto**.
+- Avaa **Palvelut yrityksille**, kirjoita kuvaus ja valitse **Näytä yrityspalvelut**. Hintatieto on vapaaehtoinen. Painike vie yhteydenottosivulle.
+
+### Ennen ja jälkeen -kuvat
+
+- Valitse **Asiakaspalautteet → Asiakaspalautteet ja kuvat**. Lisää kohdassa **Ennen ja jälkeen -kuvaparit** kohteen nimi sekä erilliset ennen- ja jälkeen-kuvat; Canva-kollaasia ei tarvita.
+- Kirjoita molemmille kuville oma kuvaus ja säädä tarvittaessa rajausta. Sivusto näyttää koko valitun rajauksen. Kuvapareja voi lisätä useita ja järjestää vetämällä.
+- Saman näkymän **Pääkuva** ja **Pienempi kuva** ovat erillisiä koristekuvia. Etusivun asiakaskokemusten kuvat ovat toisessa muokkausnäkymässä eivätkä päivity automaattisesti asiakaspalautesivulle.
+- Julkaise muutokset vasta, kun ne ovat valmiit. Luonnoksia voi tarkastella Presentation-esikatselussa.
+
 ## Esikatsele ennen julkaisua
 
 1. Avaa Studio-valikosta **Presentation**- tai esikatselutyökalu.
@@ -44,8 +57,8 @@ Julkaisuympäristöön lisätään nämä ympäristömuuttujat:
 
 - `NEXT_PUBLIC_SANITY_PROJECT_ID=oy9vsyel`
 - `NEXT_PUBLIC_SANITY_DATASET=production`
-- `NEXT_PUBLIC_SANITY_PREVIEW_URL` = sivuston julkinen osoite ilman loppupolkua
-- `NEXT_PUBLIC_SANITY_STUDIO_URL` = sama osoite ja `/studio`
 - `SANITY_API_READ_TOKEN` = vain lukuoikeuden token
 
-Lisää myös sivuston julkinen verkkotunnus Sanity-projektin API CORS -asetuksiin. Kun verkkosivuston uusi versio on julkaistu, Studio löytyy sen osoitteesta `/studio`. Sisällön julkaiseminen Sanityssa ei vaadi sivuston uudelleenjulkaisua.
+Studio ja esikatselu käyttävät automaattisesti sen sivuston osoitetta, jolta Studio avataan. `NEXT_PUBLIC_SANITY_PREVIEW_URL`- ja `NEXT_PUBLIC_SANITY_STUDIO_URL`-muuttujia tarvitaan vain, jos esikatselun pitää avata jokin toinen osoite. Älä aseta niihin julkaisuympäristössä `localhost`-osoitetta.
+
+Lisää myös sivuston julkinen verkkotunnus Sanity-projektin API CORS -asetuksiin, jotta reaaliaikaiset päivitykset toimivat. Kun verkkosivuston uusi versio on julkaistu, Studio löytyy sen osoitteesta `/studio`. Sisällön julkaiseminen Sanityssa ei vaadi sivuston uudelleenjulkaisua; jos reaaliaikainen yhteys ei toimi, välimuisti päivittyy aikaperusteisesti.
