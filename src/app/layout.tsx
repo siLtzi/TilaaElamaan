@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { DM_Sans, Jost } from "next/font/google";
 import Script from "next/script";
+import { Suspense } from "react";
 import { HOME_PAGE_QUERY } from "@/sanity/queries";
 import { cachedSanity } from "@/sanity/live";
 import type { HomePageContent } from "@/sanity/types";
+import { NavigationScroll } from "./navigation-scroll";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -47,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fi" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <body>
+        <Suspense fallback={null}><NavigationScroll /></Suspense>
         {children}
         <Script id="motion-bootstrap" strategy="beforeInteractive">{motionBootstrap}</Script>
       </body>
